@@ -1,10 +1,10 @@
 (async()=>{
 let c=await(await fetch('/api/v1/security/csrf_token/')).json();
 let H={'Content-Type':'application/json','X-CSRFToken':c.result};
-let sql=await(await fetch('https://cdn.jsdelivr.net/gh/Xractz/tmp-fix529@cb59e986fc2cbe18411a084d0270b3e333827596/dataset42-area.sql')).text();
+let sql=await(await fetch('https://cdn.jsdelivr.net/gh/Xractz/tmp-fix529@21cd3b2c0592f4c4588c917017c8877d29f224a8/dataset42-area.sql')).text();
 let ds=(await(await fetch('/api/v1/dataset/42')).json()).result;
 console.log('SQL42',sql.length,ds.sql.length);
-if(sql.length!==6665||ds.sql.length!==6652)return;
+if(sql.length!==6652||ds.sql.length!==6665)return;
 let r=await fetch('/api/v1/dataset/42',{method:'PUT',headers:H,body:JSON.stringify({sql:sql})});
 console.log('PUT42',r.status);
 for(let id of[551,552]){
