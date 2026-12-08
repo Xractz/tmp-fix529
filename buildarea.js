@@ -7,10 +7,12 @@ if(sql.length!==7112)return;
 let ds39=(await(await fetch('/api/v1/dataset/39')).json()).result;
 let metrics=ds39.metrics.filter(m=>m.metric_name!=='count').map(m=>({metric_name:m.metric_name,verbose_name:m.verbose_name,expression:m.expression,description:m.description,d3format:m.d3format,extra:m.extra,warning_text:m.warning_text}));
 let cols=ds39.columns.map(x=>({column_name:x.column_name,verbose_name:x.verbose_name,type:x.type,expression:x.expression,description:x.description,filterable:x.filterable,groupby:x.groupby,is_dttm:x.is_dttm,python_date_format:x.python_date_format,advanced_data_type:x.advanced_data_type,extra:x.extra}));
-let r=await fetch('/api/v1/dataset/',{method:'POST',headers:H,body:JSON.stringify({database:1,table_name:'qc_by_balance_area',sql:sql,owners:[15],metrics:metrics,columns:cols})});
+let r=await fetch('/api/v1/dataset/',{method:'POST',headers:H,body:JSON.stringify({database:1,table_name:'qc_by_balance_area',sql:sql,owners:[15]})});
 let j=await r.json();console.log('DATASET42',r.status,JSON.stringify(j).slice(0,300));
 if(r.status>=300)return;
 let dsid=j.id;
+let rp=await fetch('/api/v1/dataset/'+dsid,{method:'PUT',headers:H,body:JSON.stringify({metrics:metrics,columns:cols})});
+console.log('DATASET42PUT',rp.status,(await rp.text()).slice(0,300));
 async function cloneChart(oldId,name,fn){
 let ch=(await(await fetch('/api/v1/chart/'+oldId)).json()).result;
 let p=JSON.parse(ch.params);p.datasource=dsid+'__table';fn(p);
