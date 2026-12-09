@@ -1,0 +1,1 @@
+(()=>{let el=document.querySelector('#chart-id-552');let spans=[...el.querySelectorAll('span.amtv')];let over=spans.filter(s=>s.scrollWidth>s.parentElement.clientWidth-2);console.log('QCDECFIT2 font',getComputedStyle(spans[0].parentElement).fontSize,'over',over.length,'samples',over.slice(0,8).map(s=>s.textContent+'/'+s.scrollWidth+'/'+s.parentElement.clientWidth).join('|'))})()
