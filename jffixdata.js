@@ -1,0 +1,40 @@
+(async()=>{
+let c=await(await fetch('/api/v1/security/csrf_token/')).json();
+let H={'Content-Type':'application/json','X-CSRFToken':c.result};
+let ds=(await(await fetch('/api/v1/dataset/40')).json()).result;
+let s=ds.sql;
+let elseIdx=s.search(/\{%\s*else\s*%\}/);
+let endifIdx=s.search(/\{%\s*endif\s*%\}/);
+console.log('JFIDX',s.length,elseIdx,endifIdx,s.slice(elseIdx,elseIdx+200));
+if(elseIdx<0||endifIdx<0)return;
+let head=s.slice(0,elseIdx);
+let mainStart=head.indexOf('SELECT');
+let main=head.slice(mainStart);
+let maxDate="(select max(periode_report) from olap_db.periode_report_hist)";
+let maxLabel="(select replaceAll(toString(max(periode_report)),'-','') from olap_db.periode_report_hist)";
+let alt=main.split("'{{p[0]}}'").join(maxLabel).split("toDate('{{tm}}')").join(maxDate).split("'{{tm}}'").join(maxDate);
+console.log('JFALT',alt.slice(0,160),alt.length,'tmleft',alt.includes('{{tm}}'),'pleft',alt.includes('p[0]'));
+if(alt.includes('{{tm}}')||alt.includes('p[0]'))return;
+let news=head+'{% else %}'+alt+'{% endif %}';
+let r=await fetch('/api/v1/dataset/40',{method:'PUT',headers:H,body:JSON.stringify({sql:news})});
+console.log('JFDATAFIX',r.status,news.length);
+let d=(await(await fetch('/api/v1/dashboard/173')).json()).result;
+let md=JSON.parse(d.json_metadata||'{}');
+let nf=md.native_filter_configuration||[];
+let per=nf.find(f=>f.name==='Periode');
+console.log('JFPER before',JSON.stringify(per.targets));
+per.targets=[{datasetId:41,column:{name:'periode'}}];
+let r2=await fetch('/api/v1/dashboard/173',{method:'PUT',headers:H,body:JSON.stringify({json_metadata:JSON.stringify(md)})});
+console.log('JFPERFIX',r2.status);
+let css=d.css||'';
+let marker='/*JF-SCROLLBAR*/';
+let mi=css.indexOf(marker);
+if(mi>=0)css=css.slice(0,mi);
+let rules=marker;
+for(let id of[539,540]){
+rules+='#chart-id-'+id+' div{scrollbar-width:none!important;}';
+rules+='#chart-id-'+id+' div::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;}';
+}
+let r3=await fetch('/api/v1/dashboard/173',{method:'PUT',headers:H,body:JSON.stringify({css:css+rules})});
+console.log('JFSCROLLFIX',r3.status);
+})();
