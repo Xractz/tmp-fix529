@@ -7,7 +7,7 @@ let p=JSON.parse(ch.params||'{}');
 p.allow_render_html=true;
 for(let col of p.all_columns||[]){
 if(col&&col.label==='LM KOL2'){
-let e='('+col.sqlExpression+')';
+let e='(lm_kol2)';
 col.sqlExpression="concat('<span class=\"amtv\" title=\"',"+grp(e)+",'\">',"+grp(e)+",'</span>')";
 }
 }
