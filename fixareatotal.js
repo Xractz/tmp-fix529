@@ -26,7 +26,7 @@ let r=marker;
 for(let ch of map[id]){
 let at='#chart-id-'+ch+' tbody tr:has(>td:nth-child(2).superset-uqlbpa)>';
 r+=at+'td:nth-child(2){color:transparent!important;padding-left:0!important;}';
-r+=at+'td:nth-child(3){color:#000!important;font-weight:700!important;text-indent:-110px!important;overflow:visible!important;}';
+r+=at+'td:nth-child(3){color:#000!important;font-weight:700!important;text-indent:-20px!important;overflow:visible!important;}';
 }
 let put=await fetch('/api/v1/dashboard/'+id,{method:'PUT',headers:H,body:JSON.stringify({css:css+r})});
 console.log('TOTALTEXT2',id,put.status);
