@@ -54,7 +54,7 @@ console.log('CENTER area',area,seq.length,mid.join('/'));
 let branchMid=[];
 for(let b of branches){
 let ms=[...new Set(rows.filter(x=>x.branch===b).map(x=>x.mufnet))].sort();
-branchMid.push(ms.length?ms[Math.floor((ms.length-1)/2)]:'');
+branchMid.push(ms.length?ms[Math.min(ms.length-1,Math.floor(ms.length/2))]:'');
 }
 let reps=[
 [t1[1],fmt(midBranch)],
