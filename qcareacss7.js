@@ -1,0 +1,3 @@
+(async()=>{let c=await(await fetch('/api/v1/security/csrf_token/')).json();let H={'Content-Type':'application/json','X-CSRFToken':c.result};
+let css='/*QC-AREA-WIDTH7*/'+[551,552,560,561].map(id=>`#chart-id-${id} th:nth-child(27),#chart-id-${id} td:nth-child(27){display:table-cell!important;width:3.25%!important}#chart-id-${id} th:nth-child(28),#chart-id-${id} td:nth-child(28){display:none!important;width:0!important}`).join('');
+for(let id of[177,180]){let d=(await(await fetch('/api/v1/dashboard/'+id)).json()).result;let old=d.css||'';if(!old.includes('QC-AREA-WIDTH7')){let r=await fetch('/api/v1/dashboard/'+id,{method:'PUT',headers:H,body:JSON.stringify({css:old+css})});console.log('QCAREACSS7',id,r.status)}}})()
