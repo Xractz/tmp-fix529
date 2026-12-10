@@ -1,0 +1,1 @@
+(async()=>{let ds=(await(await fetch('/api/v1/dataset/39')).json()).result;console.log('QCSQL3',ds.sql.includes('ZZ Grand Total'),ds.sql.includes("'Grand Total'"),ds.sql.slice(ds.sql.lastIndexOf('area_cluster_label')-250,ds.sql.lastIndexOf('area_cluster_label')+250))})()
