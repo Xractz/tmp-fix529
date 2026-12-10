@@ -1,0 +1,5 @@
+(async()=>{let c=await(await fetch('/api/v1/security/csrf_token/')).json();let H={'Content-Type':'application/json','X-CSRFToken':c.result};let ds=(await(await fetch('/api/v1/dataset/39')).json()).result;
+let rank="if(ifNull(area_cluster,'')='',99,transform(area_cluster,['JABAR BARAT','JABAR TIMUR','JABO 1','JABO 2','JATENG 1','JATENG 2','JATIM BARAT','JATIM TIMUR','KALIMANTAN','PLAZA BAPINDO II','SULAWESI 1','SULAWESI 2','SUMBAGSEL 1','SUMBAGSEL 2','SUMBAGUT'],[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],50))sort_key";
+let sql=ds.sql.replace("if(ifNull(area_cluster,'')='',1,0)sort_key",rank);
+let r=await fetch('/api/v1/dataset/39',{method:'PUT',headers:H,body:JSON.stringify({sql:sql})});console.log('QCRANK ds',r.status,sql!==ds.sql);
+for(let id of[529,559]){let ch=(await(await fetch('/api/v1/chart/'+id)).json()).result;let p=JSON.parse(ch.params);console.log('QCRANK banner',id,JSON.stringify(p.adhoc_filters));(p.adhoc_filters||[]).forEach(f=>{if(f.subject==='sort_key'){f.operator='<';f.comparator='99'}});let rr=await fetch('/api/v1/chart/'+id,{method:'PUT',headers:H,body:JSON.stringify({params:JSON.stringify(p)})});console.log('QCRANK banner put',id,rr.status)}})()
