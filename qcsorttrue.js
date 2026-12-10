@@ -1,0 +1,2 @@
+(async()=>{let c=await(await fetch('/api/v1/security/csrf_token/')).json();let H={'Content-Type':'application/json','X-CSRFToken':c.result};
+for(let id of[527,528,557,558]){let ch=(await(await fetch('/api/v1/chart/'+id)).json()).result;let p=JSON.parse(ch.params);p.sort_by_cols=[['area_cluster_label',true]];p.order_by_cols=['["area_cluster_label",true]'];let r=await fetch('/api/v1/chart/'+id,{method:'PUT',headers:H,body:JSON.stringify({params:JSON.stringify(p)})});console.log('QCSORTTRUE',id,r.status)}})()
