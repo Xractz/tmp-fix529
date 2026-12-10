@@ -1,0 +1,1 @@
+(async()=>{let ch=(await(await fetch('/api/v1/chart/540')).json()).result;let p=JSON.parse(ch.params);console.log('JFPCT cols',JSON.stringify(p.all_columns.slice(0,4)));console.log('JFPCT qc',ch.query_context?JSON.stringify(JSON.parse(ch.query_context).queries[0].columns.slice(0,4)):'none')})()
