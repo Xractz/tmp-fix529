@@ -1,0 +1,1 @@
+(()=>{let el=document.querySelector('#chart-id-567');console.log('QCGT5 text',el?el.innerText.replace(/\s+/g,' ').slice(0,400):'absent');console.log('QCGT5 rowhtml',el&&el.querySelector('tbody tr')?el.querySelector('tbody tr').innerHTML.slice(0,600):'-')})()
