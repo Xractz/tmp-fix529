@@ -1,0 +1,1 @@
+(()=>{for(let id of[551,552,560,561]){let el=document.querySelector('#chart-id-'+id);if(!el)continue;let head=[...el.querySelectorAll('thead th')];console.log('QCRIGHT',id,head.length?head[head.length-1].textContent.trim():'',head.length?Math.round(head[head.length-1].getBoundingClientRect().right):0,Math.round(el.getBoundingClientRect().right))}})()
