@@ -1,0 +1,1 @@
+(async()=>{for(let did of[170,177,179,180]){let db=(await(await fetch('/api/v1/dashboard/'+did)).json()).result;let md=JSON.parse(db.json_metadata);let f=md.native_filter_configuration.find(x=>x.name==='Area Cluster');console.log('QCSCOPE',did,JSON.stringify(f.scope),JSON.stringify(f.defaultDataMask))}})()
