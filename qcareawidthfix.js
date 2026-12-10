@@ -1,0 +1,5 @@
+(async()=>{let c=await(await fetch('/api/v1/security/csrf_token/')).json();let H={'Content-Type':'application/json','X-CSRFToken':c.result};
+for(let pair of[[177,[551,552]],[180,[560,561]]]){let db=(await(await fetch('/api/v1/dashboard/'+pair[0])).json()).result;let css=db.css||'';let marker='/*QC-AREA-WIDTH*/';let rule=marker;
+for(let id of pair[1]){rule+='#chart-id-'+id+' th:nth-child(1),#chart-id-'+id+' td:nth-child(1){width:5%!important}#chart-id-'+id+' th:nth-child(2),#chart-id-'+id+' td:nth-child(2){width:8%!important}#chart-id-'+id+' th:nth-child(3),#chart-id-'+id+' td:nth-child(3){width:7%!important}#chart-id-'+id+' th:nth-child(n+4):nth-child(-n+27),#chart-id-'+id+' td:nth-child(n+4):nth-child(-n+27){width:3.333%!important}'}
+let i=css.indexOf(marker);if(i>=0){let j=css.indexOf('/*',i+marker.length);css=css.slice(0,i)+rule+(j>=0?css.slice(j):'')}else css=css+rule;
+let rd=await fetch('/api/v1/dashboard/'+pair[0],{method:'PUT',headers:H,body:JSON.stringify({css:css})});console.log('QCAREAWIDTH',pair[0],rd.status)}})()
