@@ -1,0 +1,1 @@
+(async()=>{for(let did of[39,42]){let ds=(await(await fetch('/api/v1/dataset/'+did)).json()).result;for(let n of['tm_a0_pct','diff_a0_pct','tm_a0_rp']){let m=ds.metrics.find(x=>x.metric_name===n);console.log('QCEXPR',did,n,m.expression.slice(0,220))}}})()
