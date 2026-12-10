@@ -1,0 +1,2 @@
+(()=>{if(!window.__qcof){window.__qcof=window.fetch;window.fetch=async(...a)=>{let u=String(a[0]&&a[0].url||a[0]);let r=await window.__qcof(...a);if(u.includes('/api/v1/chart/data')){let b=a[1]&&a[1].body;console.log('QCPOST',r.status,String(b).slice(0,1500));try{let t=await r.clone().text();console.log('QCPOSTRESP',t.slice(0,800))}catch(e){}}return r}}
+let btn=[...document.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')==='Refresh dashboard'||x.title==='Refresh dashboard');console.log('QCBUTTON',!!btn);if(btn)btn.click()})()
