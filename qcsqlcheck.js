@@ -1,0 +1,1 @@
+(async()=>{let ds=(await(await fetch('/api/v1/dataset/39')).json()).result;console.log('QCSQL',ds.sql.length,ds.sql.includes('GROUPING SETS'),ds.sql.includes('area_cluster_label'),ds.sql.slice(ds.sql.indexOf('GROUP BY')-200,ds.sql.indexOf('GROUP BY')+300))})()
