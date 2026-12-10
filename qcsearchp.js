@@ -1,0 +1,1 @@
+(async()=>{let ch=(await(await fetch('/api/v1/chart/527')).json()).result;let p=JSON.parse(ch.params);for(let k of Object.keys(p)){let s=JSON.stringify(p[k]);if(s&&s.includes('area_cluster'))console.log('QCSP',k,s.slice(0,300))}})()
