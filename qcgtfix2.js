@@ -1,0 +1,2 @@
+(async()=>{let c=await(await fetch('/api/v1/security/csrf_token/')).json();let H={'Content-Type':'application/json','X-CSRFToken':c.result};
+for(let id of[567,568]){let ch=(await(await fetch('/api/v1/chart/'+id)).json()).result;let p=JSON.parse(ch.params);p.groupby=[{expressionType:'SQL',label:'Grand Total',sqlExpression:"'Grand Total'"}];let r=await fetch('/api/v1/chart/'+id,{method:'PUT',headers:H,body:JSON.stringify({params:JSON.stringify(p),query_context:null})});console.log('QCGTFIX2',id,r.status)}})()
