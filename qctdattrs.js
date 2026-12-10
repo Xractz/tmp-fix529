@@ -1,0 +1,1 @@
+(()=>{let el=document.querySelector('#chart-id-528');let td=el.querySelector('tbody td:nth-child(2)');let ft=el.querySelector('tfoot td:nth-child(2)');console.log('QCATTR body',td.outerHTML.slice(0,300));console.log('QCATTR foot',ft?ft.outerHTML.slice(0,300):'-')})()
