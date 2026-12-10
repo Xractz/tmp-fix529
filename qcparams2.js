@@ -1,0 +1,1 @@
+(async()=>{let ch=(await(await fetch('/api/v1/chart/527')).json()).result;let p=JSON.parse(ch.params);console.log('QCP2 order',JSON.stringify(p.order_by_cols));console.log('QCP2 sort',JSON.stringify(p.sort_by_metric));console.log('QCP2 adhoc',JSON.stringify(p.adhoc_filters));console.log('QCP2 querymode',p.query_mode,p.row_limit,p.page_length)})()
