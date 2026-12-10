@@ -1,0 +1,1 @@
+(async()=>{for(let id of[527,551]){let ch=(await(await fetch('/api/v1/chart/'+id)).json()).result;let q=ch.query_context?JSON.parse(ch.query_context):null;console.log('QCQC',id,q?JSON.stringify(q.queries[0].orderby):'none',q?JSON.stringify(q.queries[0].metrics.slice(-1)):'')}})()
