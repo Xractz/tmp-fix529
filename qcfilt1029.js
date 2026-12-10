@@ -1,0 +1,1 @@
+(async()=>{let db=(await(await fetch('/api/v1/dashboard/170')).json()).result;let md=JSON.parse(db.json_metadata);for(let f of md.native_filter_configuration)console.log('QCFILT',f.name,JSON.stringify(f.defaultDataMask),JSON.stringify(f.targets))})()
