@@ -1,0 +1,1 @@
+(()=>{let el=document.querySelector('#chart-id-551');let head=[...el.querySelectorAll('thead th')];console.log('QCHEAD',head.map((h,i)=>(i+1)+':'+h.textContent.trim().slice(0,18)+':'+Math.round(h.getBoundingClientRect().width)).join(' | '))})()
