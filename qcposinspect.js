@@ -1,0 +1,1 @@
+(async()=>{for(let id of[170,179]){let db=(await(await fetch('/api/v1/dashboard/'+id)).json()).result;let pos=JSON.parse(db.position_json);let out=[];for(let k in pos){let v=pos[k];if(v&&v.type==='CHART')out.push(k+':chart'+v.meta.chartId+' '+v.meta.width+'x'+v.meta.height+' parents'+JSON.stringify(v.parents))}console.log('QCPOS',id,out.join(' | '))}})()
