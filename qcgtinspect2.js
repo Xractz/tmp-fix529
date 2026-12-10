@@ -1,0 +1,1 @@
+(async()=>{let el=document.querySelector('#chart-id-567');console.log('QCGT2 dom',el?el.innerText.replace(/\s+/g,' ').slice(0,300):'absent');let ch=(await(await fetch('/api/v1/chart/567')).json()).result;console.log('QCGT2 params',ch.params.slice(0,500))})()
