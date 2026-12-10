@@ -1,0 +1,1 @@
+(()=>{let el=document.querySelector('#chart-id-567');let tr=el.querySelector('tbody tr');console.log('QCGT6 textContent',tr?tr.textContent.replace(/\s+/g,' ').slice(0,300):'-');console.log('QCGT6 rect',el.getBoundingClientRect().height,tr?tr.getBoundingClientRect().height:0,tr?getComputedStyle(tr).display:'-')})()
