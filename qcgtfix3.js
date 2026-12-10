@@ -1,0 +1,5 @@
+(async()=>{let c=await(await fetch('/api/v1/security/csrf_token/')).json();let H={'Content-Type':'application/json','X-CSRFToken':c.result};
+for(let pair of[[567,170],[568,179]]){let ch=(await(await fetch('/api/v1/chart/'+pair[0])).json()).result;let p=JSON.parse(ch.params);p.groupby=['periode'];p.column_config=p.column_config||{};p.column_config.periode={customColumnName:'Grand Total'};let r=await fetch('/api/v1/chart/'+pair[0],{method:'PUT',headers:H,body:JSON.stringify({params:JSON.stringify(p),query_context:null})});console.log('QCGTFIX3 chart',pair[0],r.status);
+let db=(await(await fetch('/api/v1/dashboard/'+pair[1])).json()).result;let css=db.css||'';let marker='/*QC-GT-LABEL*/';let rule=marker+'#chart-id-'+pair[0]+' td:nth-child(1){font-size:0!important}#chart-id-'+pair[0]+' td:nth-child(1)::after{content:"Grand Total";font-size:9px;font-weight:700}';
+let i=css.indexOf(marker);if(i>=0){let j=css.indexOf('/*',i+marker.length);css=css.slice(0,i)+rule+(j>=0?css.slice(j):'')}else css=css+rule;
+let rd=await fetch('/api/v1/dashboard/'+pair[1],{method:'PUT',headers:H,body:JSON.stringify({css:css})});console.log('QCGTFIX3 dash',pair[1],rd.status)}})()
